@@ -19,8 +19,6 @@ jobs:
         include:
           - target: aarch64-apple-darwin
             arch: apple-silicon
-          - target: x86_64-apple-darwin
-            arch: intel
 
     steps:
       - name: Checkout
