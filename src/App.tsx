@@ -106,7 +106,7 @@ function AppSidebar({
   };
 
   return (
-    <Sidebar collapsible="icon" side={side}>
+    <Sidebar variant="floating" collapsible="icon" side={side}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
