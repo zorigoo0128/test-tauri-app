@@ -266,7 +266,7 @@ export function OverviewPage({
               {slides.map(({ title, text, icon: Icon }) => (
                 <CarouselItem key={title}>
                   <AspectRatio ratio={16 / 9}>
-                    <div className="flex size-full flex-col items-center justify-center gap-2 rounded-xl border bg-muted/40 p-4 text-center">
+                    <div data-slot="panel" className="flex size-full flex-col items-center justify-center gap-2 rounded-3xl border p-4 text-center">
                       <Icon className="size-6" />
                       <p className="font-medium">{title}</p>
                       <p className="text-sm text-muted-foreground">{text}</p>

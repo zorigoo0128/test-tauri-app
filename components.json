@@ -1,12 +1,12 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "radix-nova",
+  "style": "radix-luma",
   "rsc": false,
   "tsx": true,
   "tailwind": {
     "config": "",
     "css": "src/index.css",
-    "baseColor": "zinc",
+    "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""
   },
@@ -18,5 +18,7 @@
     "hooks": "@/hooks"
   },
   "iconLibrary": "lucide",
-  "rtl": true
+  "rtl": true,
+  "menuColor": "default-translucent",
+  "menuAccent": "subtle"
 }

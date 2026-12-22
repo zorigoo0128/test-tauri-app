@@ -357,7 +357,7 @@ export function TasksPage({
           </EmptyContent>
         </Empty>
       ) : (
-        <div className="overflow-hidden rounded-xl border">
+        <div data-slot="panel" className="overflow-hidden rounded-3xl border">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((group) => (

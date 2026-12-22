@@ -12,7 +12,7 @@ A minimal desktop app starter using:
 ```text
 .
 ├── src/
-│   ├── components/ui/    # all shadcn/ui components (radix-nova style)
+│   ├── components/ui/    # all shadcn/ui components (radix-luma style)
 │   ├── hooks/            # hooks used by the components
 │   ├── lib/              # cn() helper, code highlighter
 │   ├── pages/            # Overview, Tasks, Assistant, Settings, Components
