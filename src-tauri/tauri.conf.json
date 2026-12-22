@@ -12,9 +12,11 @@
   "app": {
     "windows": [
       {
-        "title": "Rust + Tauri + React + shadcn/ui",
-        "width": 1000,
-        "height": 720,
+        "title": "Workbench",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 420,
+        "minHeight": 560,
         "resizable": true
       }
     ],
