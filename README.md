@@ -11,18 +11,19 @@ A minimal desktop app starter using:
 
 ```text
 .
-├── src/                  # React frontend
-│   ├── components/ui/    # shadcn/ui-style components (Button, Card, Input)
-│   ├── lib/utils.ts      # cn() helper
-│   ├── App.tsx           # Example UI calling a Rust command
-│   └── main.tsx
-├── src-tauri/            # Tauri / Rust backend
-│   ├── src/lib.rs        # Tauri commands
-│   ├── src/main.rs       # Desktop entrypoint
-│   └── tauri.conf.json   # Tauri config
-├── package.json
-└── vite.config.ts
+├── src/
+│   ├── components/ui/    # all shadcn/ui components (radix-nova style)
+│   ├── hooks/            # hooks used by the components
+│   ├── lib/              # cn() helper, code highlighter
+│   ├── pages/            # Overview, Tasks, Assistant, Settings, Components
+│   ├── App.tsx           # sidebar, header, command palette
+│   └── main.tsx          # theme, tooltip and toast providers
+└── src-tauri/            # Tauri / Rust backend (src/lib.rs has the commands)
 ```
+
+The app is a showcase that uses every shadcn/ui component. Data table, date picker
+and typography are compositions, as in the shadcn docs. The deprecated Toast and
+legacy Form are covered by Sonner and Field + React Hook Form.
 
 ## Prerequisites
 
@@ -50,12 +51,12 @@ npm run tauri build
 
 ## How it works
 
-- The UI in `src/App.tsx` collects a name and calls `invoke("greet", { name })`.
-- The Rust command `greet` is defined in `src-tauri/src/lib.rs` and registered in the Tauri builder.
-- Styling uses Tailwind with shadcn/ui theme tokens (`src/index.css`, `tailwind.config.js`).
-- Reusable UI components live in `src/components/ui/`.
+- The greet card in `src/pages/overview.tsx` calls `invoke("greet", { name })`.
+- The Rust command `greet` is defined in `src-tauri/src/lib.rs`.
+- Styling uses Tailwind CSS 4; theme tokens are in `src/index.css`.
 
 ## Notes
 
-- The `src-tauri/icons/` files are placeholders. Replace them with real app icons before shipping.
-- To add more shadcn/ui components, use the shadcn CLI or copy component source into `src/components/ui/` and install any required dependencies.
+- Node.js 20.19 or newer is required.
+- The `src-tauri/icons/` files are placeholders. Replace them before shipping.
+- Chart, task and chat content is sample data.
