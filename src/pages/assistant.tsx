@@ -251,7 +251,7 @@ function ContextPanel() {
         </TraceLine>
       </Trace>
 
-      <div className="rounded-xl border p-4">
+      <div data-slot="panel" className="rounded-3xl border p-4">
         <Questionnaire
           items={items}
           defaultItem="platform"
@@ -299,7 +299,8 @@ export function AssistantPage() {
       <h1 className="text-2xl font-semibold tracking-tight">Assistant</h1>
       <ResizablePanelGroup
         orientation={mobile ? "vertical" : "horizontal"}
-        className="h-[calc(100svh-9rem)]! min-h-[36rem] rounded-xl border"
+        data-slot="panel"
+        className="h-[calc(100svh-9rem)]! min-h-[36rem] overflow-hidden rounded-3xl border"
       >
         <ResizablePanel defaultSize="55" minSize="30"><ChatPanel /></ResizablePanel>
         <ResizableHandle withHandle />

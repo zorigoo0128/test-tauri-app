@@ -221,7 +221,7 @@ export default function App() {
       <SidebarProvider>
         <AppSidebar page={page} go={setPage} side={rtl ? "right" : "left"} openTasks={openTasks} />
         <SidebarInset className="min-w-0">
-          <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b bg-background/90 px-3 backdrop-blur">
+          <header data-slot="app-header" className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b px-3">
             <SidebarTrigger />
             <Separator orientation="vertical" className="my-4" />
             <Breadcrumb className="hidden sm:block">
@@ -297,7 +297,7 @@ export default function App() {
         <CommandDialog open={search} onOpenChange={setSearch}>
           <Command>
             <CommandInput placeholder="Type a command or search…" />
-            <CommandList>
+            <CommandList className="max-h-96">
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup heading="Go to">
                 {PAGES.map(({ id, label, icon: Icon }) => (

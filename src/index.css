@@ -1,29 +1,29 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
   --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
+  --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.705 0.015 286.067);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.62 0.19 260);
   --chart-2: oklch(0.70 0.14 180);
   --chart-3: oklch(0.75 0.16 70);
@@ -31,51 +31,51 @@
   --chart-5: oklch(0.65 0.21 20);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.21 0.006 285.885);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.705 0.015 286.067);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
 .dark {
-  --background: oklch(0.141 0.005 285.823);
+  --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
+  --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
+  --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.92 0.004 286.32);
-  --primary-foreground: oklch(0.21 0.006 285.885);
-  --secondary: oklch(0.274 0.006 286.033);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.552 0.016 285.938);
+  --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.62 0.19 260);
   --chart-2: oklch(0.70 0.14 180);
   --chart-3: oklch(0.75 0.16 70);
   --chart-4: oklch(0.63 0.22 300);
   --chart-5: oklch(0.65 0.21 20);
-  --sidebar: oklch(0.21 0.006 285.885);
+  --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
+  --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
+  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @theme inline {
-  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -124,4 +124,97 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
+}
+
+/* Gradient backdrop and frosted glass surfaces */
+:root {
+  --glass-blur: blur(20px) saturate(1.6);
+  --card: oklch(1 0 0 / 50%);
+  --popover: oklch(1 0 0 / 65%);
+  --sidebar: oklch(1 0 0 / 40%);
+  --muted-foreground: oklch(0.44 0 0);
+  --gradient:
+    radial-gradient(60rem 45rem at 0% 0%, oklch(0.82 0.12 285 / 85%), transparent 65%),
+    radial-gradient(55rem 45rem at 100% 10%, oklch(0.86 0.11 220 / 85%), transparent 65%),
+    radial-gradient(60rem 50rem at 75% 100%, oklch(0.85 0.11 350 / 80%), transparent 65%),
+    linear-gradient(135deg, oklch(0.94 0.04 290), oklch(0.95 0.04 200));
+}
+
+.dark {
+  --card: oklch(0.2 0.01 280 / 45%);
+  --popover: oklch(0.2 0.01 280 / 65%);
+  --sidebar: oklch(0.17 0.01 280 / 40%);
+  --muted-foreground: oklch(0.78 0 0);
+  --gradient:
+    radial-gradient(60rem 45rem at 0% 0%, oklch(0.42 0.17 285 / 85%), transparent 65%),
+    radial-gradient(55rem 45rem at 100% 10%, oklch(0.42 0.11 220 / 80%), transparent 65%),
+    radial-gradient(60rem 50rem at 75% 100%, oklch(0.38 0.14 350 / 75%), transparent 65%),
+    linear-gradient(135deg, oklch(0.18 0.05 285), oklch(0.17 0.04 230));
+}
+
+/* A fixed layer, so the gradient stays put while the page scrolls. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient);
+}
+
+/* Unlayered on purpose: these win over the components' utility classes. */
+[data-slot="sidebar-wrapper"],
+[data-slot="sidebar-inset"] {
+  background: transparent;
+}
+
+:is(
+  [data-slot="card"],
+  [data-slot="sidebar-inner"],
+  [data-slot="app-header"],
+  [data-slot="panel"],
+  [data-slot="alert"],
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"],
+  [data-slot="sheet-content"],
+  [data-sidebar="sidebar"][data-mobile="true"],
+  [data-slot="popover-content"],
+  [data-slot="hover-card-content"],
+  [data-slot="menubar"],
+  [data-slot="command"],
+  [data-slot="empty"],
+  [data-slot="item"][data-variant="outline"],
+  [data-slot="attachment"],
+  [data-slot="code-block"],
+  [data-slot="navigation-menu-viewport"],
+  [data-sonner-toast]
+) {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+[data-slot="app-header"],
+[data-slot="panel"],
+[data-slot="alert"],
+[data-slot="empty"],
+[data-slot="item"][data-variant="outline"] {
+  background-color: var(--card);
+}
+
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"],
+[data-slot="sheet-content"],
+[data-sonner-toast] {
+  background-color: var(--popover) !important;
+}
+
+[data-slot="drawer-content"]::before {
+  background-color: var(--popover);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* The command list sits inside an already frosted dialog. */
+[data-slot="dialog-content"] [data-slot="command"] {
+  background: transparent;
+  backdrop-filter: none;
 }
