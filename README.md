@@ -49,6 +49,19 @@ npm run tauri dev
 npm run tauri build
 ```
 
+## CI builds
+
+`.github/workflows/build.yml` builds installers on every push to `main`, or on
+demand from the Actions tab. Download them from the run's **Artifacts**:
+
+| Artifact | Files |
+| --- | --- |
+| `macos-apple-silicon` | `.dmg` |
+| `windows-x64` | `.msi`, `.exe` (NSIS setup) |
+| `linux-x64` | `.deb`, `.rpm`, `.AppImage` |
+
+The installers are not code-signed, so macOS and Windows warn before opening them.
+
 ## How it works
 
 - The greet card in `src/pages/overview.tsx` calls `invoke("greet", { name })`.
