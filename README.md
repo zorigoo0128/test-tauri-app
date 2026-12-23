@@ -61,8 +61,8 @@ release:
 | Platform | Files |
 | --- | --- |
 | macOS (Apple Silicon) | `.dmg` |
-| Windows (x64) | `.msi`, `.exe` (NSIS setup) |
-| Linux (x64) | `.deb`, `.rpm`, `.AppImage` |
+| Windows (x64) | `.exe` (setup) |
+| Linux (x64) | `.AppImage` |
 
 A tag in `vX.Y.Z` form also sets the app version. A manual run from the Actions
 tab only keeps the installers as workflow artifacts. The installers are not
