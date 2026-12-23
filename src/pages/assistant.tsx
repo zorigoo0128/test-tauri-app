@@ -300,7 +300,7 @@ export function AssistantPage() {
       <ResizablePanelGroup
         orientation={mobile ? "vertical" : "horizontal"}
         data-slot="panel"
-        className="h-[calc(100svh-9rem)]! min-h-[36rem] overflow-hidden rounded-3xl border"
+        className="h-[calc(100svh-10rem)]! min-h-[36rem] overflow-hidden rounded-3xl border"
       >
         <ResizablePanel defaultSize="55" minSize="30"><ChatPanel /></ResizablePanel>
         <ResizableHandle withHandle />

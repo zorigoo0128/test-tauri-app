@@ -147,14 +147,18 @@ function Owner({ name }: { name: string }) {
 export function TasksPage({
   tasks,
   setTasks,
+  status,
+  setStatus,
 }: {
+  status: string;
+  setStatus: (status: string) => void;
   tasks: Task[];
   setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
 }) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [filter, setFilter] = useState("");
-  const [status, setStatus] = useState("");
   const [selection, setSelection] = useState({});
+  const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 8 });
   const [active, setActive] = useState<Task>();
   const [doomed, setDoomed] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
@@ -166,6 +170,12 @@ export function TasksPage({
     const t = setTimeout(() => setLoading(false), 900);
     return () => clearTimeout(t);
   }, [loading]);
+
+  // The sidebar can change the filter too, so start from a clean page.
+  useEffect(() => {
+    setSelection({});
+    setPagination((p) => ({ ...p, pageIndex: 0 }));
+  }, [status]);
 
   const data = useMemo(
     () => tasks.filter((t) => !status || t.status === status),
@@ -250,7 +260,8 @@ export function TasksPage({
   const table = useReactTable({
     data,
     columns,
-    state: { sorting, globalFilter: filter, rowSelection: selection },
+    state: { sorting, globalFilter: filter, rowSelection: selection, pagination },
+    onPaginationChange: setPagination,
     getRowId: (t) => t.id,
     onSortingChange: setSorting,
     onGlobalFilterChange: setFilter,
@@ -259,7 +270,6 @@ export function TasksPage({
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
-    initialState: { pagination: { pageSize: 8 } },
   });
 
   const selected = Object.keys(selection);
@@ -328,8 +338,6 @@ export function TasksPage({
           value={status}
           onChange={(e) => {
             setStatus(e.target.value);
-            setSelection({});
-            table.setPageIndex(0);
           }}
         >
           <NativeSelectOption value="">All statuses</NativeSelectOption>
