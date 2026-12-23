@@ -25,23 +25,19 @@ jobs:
           - name: macos-apple-silicon
             runner: macos-latest
             target: aarch64-apple-darwin
-            # Only the .dmg: artifact zips drop the run permission of a loose .app.
-            bundles: |
-              dmg/*.dmg
+            bundle: dmg
+            files: dmg/*.dmg
           - name: windows-x64
             runner: windows-latest
             target: x86_64-pc-windows-msvc
-            bundles: |
-              msi/*.msi
-              nsis/*.exe
+            bundle: nsis
+            files: nsis/*.exe
           - name: linux-x64
             # An older Ubuntu, so the packages also run on older distributions.
             runner: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
-            bundles: |
-              deb/*.deb
-              rpm/*.rpm
-              appimage/*.AppImage
+            bundle: appimage # one file that runs on most distributions
+            files: appimage/*.AppImage
 
     steps:
       - name: Checkout
@@ -96,18 +92,13 @@ jobs:
       - name: Build Tauri app
         uses: tauri-apps/tauri-action@v0
         with:
-          args: --target ${{ matrix.target }}
+          args: --target ${{ matrix.target }} --bundles ${{ matrix.bundle }}
 
-      # Gather the installers in one folder so the artifact has a flat layout.
-      - name: Collect installers
+      - name: Collect the installer
         shell: bash
-        env:
-          BUNDLES: ${{ matrix.bundles }}
         run: |
           mkdir installers
-          for pattern in $BUNDLES; do
-            cp src-tauri/target/${{ matrix.target }}/release/bundle/$pattern installers/
-          done
+          cp src-tauri/target/${{ matrix.target }}/release/bundle/${{ matrix.files }} installers/
 
       - name: Upload installers
         uses: actions/upload-artifact@v4
