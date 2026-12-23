@@ -167,15 +167,18 @@ body::before {
 }
 
 /* Unlayered on purpose: these win over the components' utility classes. */
-[data-slot="sidebar-wrapper"],
-[data-slot="sidebar-inset"] {
+[data-slot="sidebar-wrapper"] {
   background: transparent;
+}
+
+/* Inset layout: the sidebar sits on the gradient, the content is the glass panel. */
+[data-slot="sidebar-inset"] {
+  background-color: var(--card);
 }
 
 :is(
   [data-slot="card"],
-  [data-slot="sidebar-inner"],
-  [data-slot="app-header"],
+  [data-slot="sidebar-inset"],
   [data-slot="panel"],
   [data-slot="alert"],
   [data-slot="dialog-content"],
@@ -197,7 +200,6 @@ body::before {
   backdrop-filter: var(--glass-blur);
 }
 
-[data-slot="app-header"],
 [data-slot="panel"],
 [data-slot="alert"],
 [data-slot="empty"],
@@ -222,7 +224,7 @@ body::before {
    component's own drop shadow. */
 :is(
   [data-slot="card"],
-  [data-slot="sidebar-inner"],
+  [data-slot="sidebar-inset"],
   [data-slot="dialog-content"],
   [data-slot="alert-dialog-content"],
   [data-slot="popover-content"],
@@ -235,6 +237,10 @@ body::before {
 :is([data-slot="panel"], [data-slot="alert"], [data-slot="item"][data-variant="outline"]) {
   border-color: var(--glass-edge);
   box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+[data-variant="inset"] [data-slot="sidebar-inner"] {
+  background: transparent;
 }
 
 /* The command list sits inside an already frosted dialog. */

@@ -239,11 +239,17 @@ const TABS = [
   ["security", "Security", "Two-step verification.", Security],
 ] as const;
 
-export function SettingsPage() {
+export function SettingsPage({
+  tab,
+  setTab,
+}: {
+  tab: string;
+  setTab: (tab: string) => void;
+}) {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-4">
       <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-      <Tabs defaultValue="profile">
+      <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           {TABS.map(([id, label]) => <TabsTrigger key={id} value={id}>{label}</TabsTrigger>)}
         </TabsList>

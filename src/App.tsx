@@ -1,17 +1,12 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
+import { MoonIcon, SearchIcon, SunIcon } from "lucide-react";
 import {
-  BotIcon,
-  ChevronRightIcon,
-  LayoutDashboardIcon,
-  ListTodoIcon,
-  MoonIcon,
-  SearchIcon,
-  Settings2Icon,
-  ShapesIcon,
-  SunIcon,
-} from "lucide-react";
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -19,12 +14,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import { AppSidebar, PAGES, type PageId } from "@/components/app-sidebar";
 import { Button } from "@/components/ui/button";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
 import {
   CommandDialog,
   Command,
@@ -37,7 +28,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { DirectionProvider } from "@/components/ui/direction";
-import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { Kbd } from "@/components/ui/kbd";
 import {
   Menubar,
   MenubarCheckboxItem,
@@ -51,145 +42,20 @@ import {
   MenubarTrigger,
 } from "@/components/ui/menubar";
 import { Separator } from "@/components/ui/separator";
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarProvider,
-  SidebarRail,
-  SidebarTrigger,
-  useSidebar,
-} from "@/components/ui/sidebar";
 import { AssistantPage } from "@/pages/assistant";
 import { ComponentsPage } from "@/pages/components";
 import { OverviewPage } from "@/pages/overview";
 import { SettingsPage } from "@/pages/settings";
 import { initialTasks, TasksPage } from "@/pages/tasks";
 
-const PAGES = [
-  { id: "overview", label: "Overview", icon: LayoutDashboardIcon },
-  { id: "tasks", label: "Tasks", icon: ListTodoIcon },
-  { id: "assistant", label: "Assistant", icon: BotIcon },
-  { id: "settings", label: "Settings", icon: Settings2Icon },
-  { id: "components", label: "Components", icon: ShapesIcon },
-] as const;
-
-export type PageId = (typeof PAGES)[number]["id"];
-
-function AppSidebar({
-  page,
-  go,
-  side,
-  openTasks,
-}: {
-  openTasks: number;
-  page: PageId;
-  go: (p: PageId) => void;
-  side: "left" | "right";
-}) {
-  const { setOpenMobile } = useSidebar();
-  const open = (p: PageId) => {
-    go(p);
-    setOpenMobile(false);
-  };
-
-  return (
-    <Sidebar variant="floating" collapsible="icon" side={side}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" onClick={() => open("overview")}>
-              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary font-semibold text-primary-foreground">
-                W
-              </div>
-              <div className="grid leading-tight">
-                <span className="font-medium">Workbench</span>
-                <span className="text-xs text-muted-foreground">
-                  Tauri + shadcn/ui
-                </span>
-              </div>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {PAGES.map(({ id, label, icon: Icon }) => (
-                <SidebarMenuItem key={id}>
-                  <SidebarMenuButton
-                    isActive={page === id}
-                    tooltip={label}
-                    onClick={() => open(id)}
-                  >
-                    <Icon />
-                    <span>{label}</span>
-                  </SidebarMenuButton>
-                  {id === "tasks" && <SidebarMenuBadge>{openTasks}</SidebarMenuBadge>}
-                </SidebarMenuItem>
-              ))}
-              <Collapsible className="group/collapsible" asChild>
-                <SidebarMenuItem className="group-data-[collapsible=icon]:hidden">
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton>
-                      <ChevronRightIcon className="transition-transform group-data-[state=open]/collapsible:rotate-90 rtl:rotate-180" />
-                      <span>Resources</span>
-                    </SidebarMenuButton>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <SidebarMenuSub>
-                      {[
-                        ["shadcn/ui docs", "https://ui.shadcn.com/docs"],
-                        ["Tauri docs", "https://tauri.app"],
-                      ].map(([label, url]) => (
-                        <SidebarMenuSubItem key={url}>
-                          <SidebarMenuSubButton asChild>
-                            <a href={url} target="_blank" rel="noreferrer">
-                              {label}
-                            </a>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      ))}
-                    </SidebarMenuSub>
-                  </CollapsibleContent>
-                </SidebarMenuItem>
-              </Collapsible>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-      <SidebarFooter className="group-data-[collapsible=icon]:hidden">
-        <p className="flex items-center gap-2 px-2 text-xs text-muted-foreground">
-          Toggle sidebar
-          <KbdGroup>
-            <Kbd>Ctrl</Kbd>
-            <Kbd>B</Kbd>
-          </KbdGroup>
-        </p>
-      </SidebarFooter>
-      <SidebarRail />
-    </Sidebar>
-  );
-}
+export type { PageId };
 
 export default function App() {
   const [page, setPage] = useState<PageId>("overview");
   const [tasks, setTasks] = useState(initialTasks);
   const openTasks = tasks.filter((t) => t.status !== "Done").length;
+  const [taskStatus, setTaskStatus] = useState("");
+  const [settingsTab, setSettingsTab] = useState("profile");
   const [search, setSearch] = useState(false);
   const [rtl, setRtl] = useState(false);
   const { theme, resolvedTheme, setTheme } = useTheme();
@@ -218,10 +84,26 @@ export default function App() {
 
   return (
     <DirectionProvider dir={dir}>
-      <SidebarProvider>
-        <AppSidebar page={page} go={setPage} side={rtl ? "right" : "left"} openTasks={openTasks} />
-        <SidebarInset className="min-w-0">
-          <header data-slot="app-header" className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b px-3">
+      <SidebarProvider className="h-svh overflow-hidden">
+        <AppSidebar
+          page={page}
+          taskStatus={taskStatus}
+          settingsTab={settingsTab}
+          openTasks={openTasks}
+          go={setPage}
+          showTasks={(status) => {
+            setTaskStatus(status);
+            setPage("tasks");
+          }}
+          showSettings={(tab) => {
+            setSettingsTab(tab);
+            setPage("settings");
+          }}
+          onSearch={() => setSearch(true)}
+          side={rtl ? "right" : "left"}
+        />
+        <SidebarInset className="min-h-0 min-w-0 overflow-hidden">
+          <header className="flex h-16 shrink-0 items-center gap-2 px-4">
             <SidebarTrigger />
             <Separator orientation="vertical" className="my-4" />
             <Breadcrumb className="hidden sm:block">
@@ -285,13 +167,16 @@ export default function App() {
             </Button>
           </header>
 
-          <main className="mx-auto w-full max-w-6xl p-4 md:p-6">
+          {/* The frame stays put; only this area scrolls. */}
+          <div key={page} className="min-h-0 flex-1 overflow-y-auto">
+          <div className="mx-auto w-full max-w-6xl p-4 pt-0 md:px-6 md:pb-6">
             {page === "overview" && <OverviewPage go={setPage} openTasks={openTasks} totalTasks={tasks.length} />}
-            {page === "tasks" && <TasksPage tasks={tasks} setTasks={setTasks} />}
+            {page === "tasks" && <TasksPage tasks={tasks} setTasks={setTasks} status={taskStatus} setStatus={setTaskStatus} />}
             {page === "assistant" && <AssistantPage />}
-            {page === "settings" && <SettingsPage />}
+            {page === "settings" && <SettingsPage tab={settingsTab} setTab={setSettingsTab} />}
             {page === "components" && <ComponentsPage />}
-          </main>
+          </div>
+          </div>
         </SidebarInset>
 
         <CommandDialog open={search} onOpenChange={setSearch}>
