@@ -51,7 +51,7 @@ npm run tauri build
 
 ## CI builds
 
-`.github/workflows/build.yml` builds installers on every push to `main`, or on
+`.github/workflows/build-macos.yml` builds installers on every push to `main`, or on
 demand from the Actions tab. Download them from the run's **Artifacts**:
 
 | Artifact | Files |
