@@ -49,6 +49,25 @@ npm run tauri dev
 npm run tauri build
 ```
 
+## Releases
+
+`.github/workflows/build-macos.yml` builds installers when you publish a GitHub
+release:
+
+1. On GitHub, open **Releases → Draft a new release**.
+2. Enter a new tag such as `v0.2.0`, choose the `main` branch, and publish.
+3. When the workflow finishes, the installers appear under the release's **Assets**.
+
+| Platform | Files |
+| --- | --- |
+| macOS (Apple Silicon) | `.dmg` |
+| Windows (x64) | `.msi`, `.exe` (NSIS setup) |
+| Linux (x64) | `.deb`, `.rpm`, `.AppImage` |
+
+A tag in `vX.Y.Z` form also sets the app version. A manual run from the Actions
+tab only keeps the installers as workflow artifacts. The installers are not
+code-signed, so macOS and Windows warn before opening them.
+
 ## How it works
 
 - The greet card in `src/pages/overview.tsx` calls `invoke("greet", { name })`.

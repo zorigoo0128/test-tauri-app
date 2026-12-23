@@ -1,33 +1,83 @@
-name: Build macOS app
+name: Release desktop app
 
+# Runs when a release is published on GitHub and attaches the installers to it.
+# A manual run only builds, and keeps the installers as workflow artifacts.
 on:
-  push:
-    branches: ["main"]
+  release:
+    types: [published]
   workflow_dispatch:
 
+permissions:
+  contents: write # needed to attach files to the release
+
 concurrency:
-  group: macos-build-${{ github.ref }}
+  group: desktop-build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build-macos:
-    name: Build macOS (${{ matrix.target }})
-    runs-on: macos-latest
+  build:
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - target: aarch64-apple-darwin
-            arch: apple-silicon
+          - name: macos-apple-silicon
+            runner: macos-latest
+            target: aarch64-apple-darwin
+            # Only the .dmg: artifact zips drop the run permission of a loose .app.
+            bundles: |
+              dmg/*.dmg
+          - name: windows-x64
+            runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            bundles: |
+              msi/*.msi
+              nsis/*.exe
+          - name: linux-x64
+            # An older Ubuntu, so the packages also run on older distributions.
+            runner: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            bundles: |
+              deb/*.deb
+              rpm/*.rpm
+              appimage/*.AppImage
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # A tag like v1.2.3 (or 1.2.3) sets the app version, so file names match
+      # the release. Other tags keep the version in tauri.conf.json.
+      - name: Set version from the tag
+        if: github.event_name == 'release'
+        shell: bash
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            node -e '
+              const fs = require("fs");
+              const file = "src-tauri/tauri.conf.json";
+              const config = JSON.parse(fs.readFileSync(file));
+              config.version = process.argv[1];
+              fs.writeFileSync(file, JSON.stringify(config, null, 2));
+            ' "$version"
+          else
+            echo "::warning::Tag $TAG is not in X.Y.Z form; keeping the configured version."
+          fi
+
+      - name: Install Linux system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
@@ -45,17 +95,32 @@ jobs:
 
       - name: Build Tauri app
         uses: tauri-apps/tauri-action@v0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           args: --target ${{ matrix.target }}
 
-      - name: Upload macOS bundles
+      # Gather the installers in one folder so the artifact has a flat layout.
+      - name: Collect installers
+        shell: bash
+        env:
+          BUNDLES: ${{ matrix.bundles }}
+        run: |
+          mkdir installers
+          for pattern in $BUNDLES; do
+            cp src-tauri/target/${{ matrix.target }}/release/bundle/$pattern installers/
+          done
+
+      - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
-          name: macos-${{ matrix.arch }}-bundles
-          path: |
-            src-tauri/target/${{ matrix.target }}/release/bundle/dmg/*.dmg
-            src-tauri/target/${{ matrix.target }}/release/bundle/macos/*.app
+          name: ${{ matrix.name }}
+          path: installers/*
           if-no-files-found: error
           retention-days: 14
+
+      - name: Attach installers to the release
+        if: github.event_name == 'release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" installers/* --clobber --repo "$GITHUB_REPOSITORY"
